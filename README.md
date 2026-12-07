@@ -25,47 +25,62 @@ Capture screenshots of the waveform and save the simulation logs. These will be 
 
 # Verilog Code for Seven-Segment Display
 ```
-// seven_segment_display.v
-module seven_segment_display (
-    input wire [3:0] binary_input,
-    output reg [6:0] seg_output
-);
-
-always @(*) begin
-    case (binary_input)
-        
-        
-        default: seg_output = 7'b0000000; // blank or error
-    endcase
-end
-
+module bcd(bcd,s);
+input [3:0]bcd;
+output reg [6:0]s;
+always@(*)
+case(bcd)
+  0:s=7'b0000001;
+  1:s=7'b1001111;
+  2:s=7'b0010010;
+  3:s=7'b0000110;
+  4:s=7'b1001100;
+  5:s=7'b0100100;
+  6:s=7'b0100000;
+  7:s=7'b0001111;
+  8:s=7'b0000000;
+  9:s=7'b0000100;
+  default:s=7'b1111111;
+  endcase
 endmodule
+
 ```
 # Testbench for Seven-Segment Display
 ```
+module bcd_tb; // Inputs 
+reg [3:0] bcd;
 
-`timescale 1ns / 1ps
-module seven_segment_display_tb;
-// Inputs
-reg [3:0] binary_input;
 // Outputs
-wire [6:0] seg_output;
+wire [6:0] s;
+
 // Instantiate the Unit Under Test (UUT)
-seven_segment_display uut (
-    .binary_input(binary_input),
-    .seg_output(seg_output)
+bcd uut (
+    .bcd(bcd),
+    .s(s)
 );
+
 // Test procedure
 initial begin
     // Initialize inputs
-    binary_input = 4'b0000;
-
+    bcd = 4'b0000;
+    #10 bcd = 4'b0000; // Display 0
+    #10 bcd = 4'b0001; // Display 1
+    #10 bcd = 4'b0010; // Display 2
+    #10 bcd = 4'b0011; // Display 3
+    #10 bcd= 4'b0100; // Display 4
+    #10 bcd = 4'b0101; // Display 5
+    #10 bcd = 4'b0110; // Display 6
+    #10 bcd = 4'b0111; // Display 7
+    #10 bcd = 4'b1000; // Display 8
+    #10 bcd = 4'b1001; // Display 9
+    #10 $stop;
 end
 endmodule
 ```
 
 # Simulated Output
-_____ Keep Simulated output ___________
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/0a8de658-4d6b-474b-a2b5-3b9015d2a81f" />
+
 
 # Conclusion
 In this experiment, a seven-segment display driver was successfully designed and simulated using Verilog HDL. The simulation results confirmed that the display correctly represented the digits 0 to 9 based on the 4-bit binary input. The testbench effectively verified the functionality of the seven-segment display by applying various input combinations and observing the corresponding segment outputs.
